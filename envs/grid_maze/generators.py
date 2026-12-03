@@ -1,7 +1,7 @@
 """Seeded maze generators. Same (size, seed, options) -> exactly the same maze, always.
 
 Every generator has the same signature, so the UI can switch between them:
-    gen(rows, cols, seed, braid=0.0, mud=0.0) -> GridMaze
+    gen(rows, cols, seed, braid=0.0, mud=0.0, heuristic=..., moves=4) -> GridMaze
 `rows`/`cols` count maze *cells*; the grid is (2*rows+1) x (2*cols+1) with walls in between.
 """
 import random
@@ -11,7 +11,7 @@ from .environment import GridMaze
 MUD_COST = 5
 
 
-def _finish(grid, seed, mud):
+def _finish(grid, seed, mud, heuristic="manhattan", moves=4):
     H, W = len(grid), len(grid[0])
     start, goal = (1, 1), (H - 2, W - 2)
     weights = None
@@ -22,10 +22,10 @@ def _finish(grid, seed, mud):
             for c in range(W):
                 if grid[r][c] == 0 and (r, c) not in (start, goal) and mrng.random() < mud:
                     weights[r][c] = MUD_COST
-    return GridMaze(grid, start, goal, weights, seed)
+    return GridMaze(grid, start, goal, weights, seed, heuristic, moves)
 
 
-def backtracker(rows, cols, seed, braid=0.0, mud=0.0):
+def backtracker(rows, cols, seed, braid=0.0, mud=0.0, heuristic="manhattan", moves=4):
     """Recursive backtracker (a randomized DFS!) -> a perfect maze: exactly one route
     between any two cells. `braid` (0..1) then knocks down that fraction of the remaining
     walls that separate two open cells, creating loops, so many routes exist."""
@@ -59,10 +59,10 @@ def backtracker(rows, cols, seed, braid=0.0, mud=0.0):
         for r, c in candidates:
             if rng.random() < braid:
                 grid[r][c] = 0
-    return _finish(grid, seed, mud)
+    return _finish(grid, seed, mud, heuristic, moves)
 
 
-def random_walls(rows, cols, seed, braid=0.0, mud=0.0, density=0.28):
+def random_walls(rows, cols, seed, braid=0.0, mud=0.0, heuristic="manhattan", moves=4, density=0.28):
     """Open field with random walls. May have NO solution, which is a useful test too."""
     rng = random.Random(seed)
     H, W = 2 * rows + 1, 2 * cols + 1
@@ -72,7 +72,7 @@ def random_walls(rows, cols, seed, braid=0.0, mud=0.0, density=0.28):
     for c in range(W):
         grid[0][c] = grid[H - 1][c] = 1
     grid[1][1] = grid[H - 2][W - 2] = 0
-    return _finish(grid, seed, mud)
+    return _finish(grid, seed, mud, heuristic, moves)
 
 
 GENERATORS = {"backtracker": backtracker, "random_walls": random_walls}

@@ -1,2 +1,3 @@
 from .registry import ALGORITHMS, register
-from . import bfs, dfs, ucs, greedy, astar  # importing registers them
+# importing registers them; the order here is the order shown in the UI
+from . import bfs, dfs, dls, iddfs, ucs, greedy, astar, wastar, idastar, bidirectional
