@@ -1,20 +1,37 @@
 # Search Lab
 
-A modular playground for *watching* search algorithms think. Ten algorithms, four environments,
-seeded reproducible mazes, a step-by-step player with a different picture for each kind of
-frontier, a race mode, and headless benchmarks with charts.
+[![tests](https://github.com/RISA-source/search_lab/actions/workflows/tests.yml/badge.svg)](https://github.com/RISA-source/search_lab/actions/workflows/tests.yml)
 
-    pip install pygame matplotlib pillow
+A modular playground for *watching* search algorithms think. Ten algorithms, four environments,
+seeded reproducible mazes, a step-by-step player with a different picture for each kind of frontier,
+a race mode, and headless benchmarks with charts.
+
+![A* replay](docs/13_replay_astar.gif)
+
+## Quick start
+
+    pip install -r requirements.txt
     python main.py                                  # interactive window
-    python main.py --env puzzle --algo "A*"         # 8-puzzle  (also: roadmap, jugs)
-    python main.py --compare --opt loops=0.25       # table, no window needed
+
+    python main.py --env puzzle --algo "A*"         # other environments: roadmap, jugs
+    python main.py --compare --opt loops=0.25       # comparison table (no window needed)
     python main.py --benchmark 30 --chart bench.png # average over 30 seeds
-    python main.py --screenshot out.png --step end  # headless image  (--race, --labels g|h|f, --explain)
+    python main.py --screenshot out.png --step end  # headless image (--race, --labels g|h|f, --explain)
     python main.py --gif replay.gif --algo BFS      # animated replay
-    python -m pytest                                # 100+ checks
 
 Options are set with `--opt name=value` (e.g. `loops=0.25 mud=0.2 size=16 heuristic=euclidean moves=8`)
-or with the buttons / letter keys in the window.
+or with the buttons and letter keys in the window.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![BFS ripple](docs/01_queue_bfs_ripple.png) **BFS** - queue pipe; cell labels show distance, so the "ripple" is visible | ![DFS stack](docs/02_stack_dfs.png) **DFS** - stack pile; newest cell on top is picked next |
+| ![A* explain](docs/03_priority_astar_explain.png) **A\*** - sorted table with g, h and key, plus the "why" text | ![Bidirectional](docs/04_bidirectional.png) **Bidirectional** - two searches, two queues, meeting in the middle |
+| ![8-puzzle](docs/05_puzzle_astar.png) **8-puzzle** - same algorithms, a state that is not a place | ![Road map](docs/06_roadmap_astar.png) **Road map** - weighted graph, straight-line heuristic |
+| ![Water jugs](docs/07_water_jugs_bfs.png) **Water jugs** - every (A, B) litre pair is a state | ![Race](docs/09_race_finished.png) **Race** - fastest is not the same as best |
+
+![Benchmark](docs/12_benchmark_20_seeds.png)
 
 ## What you can see
 
@@ -38,7 +55,7 @@ or with the buttons / letter keys in the window.
     ui/          player, per-type frontier views, one renderer per environment
     tests/
 
-BFS, DFS, UCS, Greedy and A* are literally the same loop:
+BFS, DFS, UCS, Greedy and A* are literally the same loop; only the frontier changes:
 
 | Algorithm | Frontier | Ordered by |
 |---|---|---|
@@ -56,6 +73,13 @@ DLS, IDDFS and IDA* re-run that loop with a growing limit; Bidirectional BFS is 
 - **Environment:** subclass `core.Problem` (start, is_goal, neighbors, cost, heuristic, goal_state), add an
   `EnvSpec` in `envs/registry.py` and a renderer in `ui/renderers/`. All ten algorithms work immediately.
 - **Maze generator:** add a function to `envs/grid_maze/generators.py::GENERATORS`.
+
+## Tests
+
+    pip install -r requirements-dev.txt
+    python -m pytest          # 56 tests; also run on every push by GitHub Actions
+
+The `core`, `algorithms`, `envs` and `analysis` packages never import pygame, so benchmarks run anywhere.
 
 ## Honest limits
 

@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    env:
+      SDL_VIDEODRIVER: dummy      # pygame renders to memory, no display needed
+      SDL_AUDIODRIVER: dummy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Unit and rendering tests
+        run: python -m pytest -q
+      - name: Headless smoke test (table + screenshot)
+        run: |
+          python main.py --compare --seed 9 --opt loops=0.25
+          python main.py --screenshot /tmp/shot.png --algo "A*" --step end
