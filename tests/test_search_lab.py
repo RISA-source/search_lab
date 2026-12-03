@@ -40,6 +40,7 @@ def test_path_is_valid_walk():
     p = make(3)
     for fn in ALGORITHMS.values():
         path = fn(p).path
+        assert path is not None
         assert path[0] == p.start() and p.is_goal(path[-1])
         assert all(b in p.neighbors(a) for a, b in zip(path, path[1:]))
 

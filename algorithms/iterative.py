@@ -1,7 +1,7 @@
 """Helper for algorithms that run the generic loop again and again with a growing limit."""
 from core.step import SearchResult
 
-TOTAL_STEPS = 12000
+TOTAL_STEPS = 30000
 
 
 def run_rounds(name, problem, make_round, pseudo, why, kind="stack", key_label=None):

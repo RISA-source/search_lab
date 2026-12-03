@@ -9,7 +9,7 @@ WHY = {"pick": "Depth-limited DFS: newest cell first, but it refuses to go deepe
 
 
 @register("DLS")
-def dls(problem, limit=40, **kw):
+def dls(problem, limit=60, **kw):
     """DFS with a depth limit (adjust with [ and ] in the player)."""
     return generic_search(problem, f"DLS", StackFrontier(), None, "depth", pseudo=PSEUDO, why=WHY,
                           depth_limit=limit, start_caption=f"Depth-limited DFS, limit = {limit}. Start.")
