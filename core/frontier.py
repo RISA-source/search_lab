@@ -6,7 +6,7 @@ from collections import deque
 
 class QueueFrontier:
     """First in, first out  ->  BFS."""
-    front_name, back_name = "front", "back"
+    kind, front_name, back_name = "queue", "front", "back"
 
     def __init__(self):
         self._q = deque()
@@ -26,7 +26,7 @@ class QueueFrontier:
 
 class StackFrontier:
     """Last in, first out  ->  DFS. The newest item is picked next."""
-    front_name, back_name = "top", "bottom"
+    kind, front_name, back_name = "stack", "top", "bottom"
 
     def __init__(self):
         self._s = []
@@ -46,7 +46,7 @@ class StackFrontier:
 
 class PriorityFrontier:
     """Smallest priority first  ->  UCS (g), Greedy (h), A* (g+h)."""
-    front_name, back_name = "front", "back"
+    kind, front_name, back_name = "priority", "front", "back"
 
     def __init__(self):
         self._h = []
@@ -59,7 +59,7 @@ class PriorityFrontier:
         return heapq.heappop(self._h)[2]
 
     def ordered(self):
-        return [(s, p) for p, _, s in sorted(self._h)]
+        return [(s, p) for p, _, s in sorted(self._h, key=lambda e: (e[0], e[1]))]
 
     def __len__(self):
         return len(self._h)

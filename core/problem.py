@@ -3,6 +3,8 @@ from abc import ABC, abstractmethod
 
 class Problem(ABC):
     """What every environment must answer. Algorithms only ever talk to this."""
+    heuristic_name = "none"
+    step_limit = 5000   # recording cap: protects memory on huge state spaces
 
     @abstractmethod
     def start(self):
@@ -24,6 +26,14 @@ class Problem(ABC):
         """Optimistic guess of remaining cost. Only informed algorithms use it."""
         return 0
 
+    def goal_state(self):
+        """The ONE goal state if there is one (needed by bidirectional search), else None."""
+        return None
+
     def describe(self, state) -> str:
         """Short text for captions."""
         return str(state).replace(" ", "")
+
+    def short(self, state) -> str:
+        """Even shorter text for list boxes."""
+        return self.describe(state).strip("()")
