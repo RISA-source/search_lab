@@ -19,7 +19,7 @@ class Option:
     fmt: Callable = str
 
     def label(self, i):
-        return f"{self.name}: {self.fmt(self.values[i])}"
+        return f"{self.name.replace('_', ' ')}: {self.fmt(self.values[i])}"
 
 
 @dataclass
@@ -71,7 +71,8 @@ def resolve_options(spec, overrides):
         if k not in by_name:
             raise SystemExit(f"unknown option '{k}' for {spec.name}; choose from {', '.join(by_name)}")
         for v in by_name[k].values:
-            same = str(v).replace(" ", "") == str(raw).replace(" ", "")
+            norm = lambda x: str(x).replace(" ", "").strip("()")
+            same = norm(v) == norm(raw)
             if not same and isinstance(v, (int, float)) and not isinstance(v, bool):
                 try:
                     same = float(raw) == v

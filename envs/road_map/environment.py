@@ -50,7 +50,11 @@ class RoadMap(Problem):
 
 def make_road_map(seed, cities=18, links=2, heuristic="straight-line"):
     rng = random.Random(seed)
-    pos = [(rng.random(), rng.random()) for _ in range(cities)]
+    pos = []
+    while len(pos) < cities:                       # keep cities apart so the picture stays readable
+        p = (rng.random(), rng.random())
+        if all(math.dist(p, q) > 0.5 / math.sqrt(cities) for q in pos):
+            pos.append(p)
     edge = {}
 
     def add(i, j):

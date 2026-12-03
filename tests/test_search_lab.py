@@ -60,5 +60,5 @@ def test_steps_replayable():
 
 
 def test_core_and_algorithms_never_import_pygame():
-    code = "import sys, core, algorithms, analysis, envs.grid_maze; assert 'pygame' not in sys.modules"
+    code = "import sys, core, algorithms, analysis, analysis.benchmark, envs.registry; assert 'pygame' not in sys.modules"
     assert subprocess.run([sys.executable, "-c", code]).returncode == 0
